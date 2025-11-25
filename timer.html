@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Timer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .timer-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #d3d3d3;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        .time {
+            font-size: 2.5rem;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 8px 20px;
+            margin: 0 8px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:disabled {
+            background: #aac6ee;
+            cursor: default;
+        }
+
+        button:not(:disabled):hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="timer-container">
+        <h1>Timer</h1>
+        <div class="time" id="display">0 s</div>
+        <div>
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn" disabled>Pause</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+    </div>
+    <script>
+        let seconds = 0;
+        let intervalId = null;
+
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        function updateDisplay() {
+            display.textContent = `${seconds} s`;
+        }
+
+        function startTimer() {
+            if (!intervalId) {
+                intervalId = setInterval(() => {
+                    seconds += 1;
+                    updateDisplay();
+                }, 1000);
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+            }
+        }
+
+        function pauseTimer() {
+            clearInterval(intervalId);
+            intervalId = null;
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            seconds = 0;
+            updateDisplay();
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+
+</html>
